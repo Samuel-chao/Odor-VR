@@ -1,0 +1,29 @@
+{
+  "participantId": "P001",
+  "retrievalGroup": "PEA",
+  "version": "A",
+  "desktopSim": false,
+  "odor": {
+    "enabled": true,
+    "simulate": false,
+    "port": "COM5",
+    "baud": 115200,
+    "channel": 1,
+    "pulseMs": 3000,
+    "duty": 100,
+    "odorLeadMs": 0
+  },
+  "timing": {
+    "entranceSec": 60,
+    "stationMinSec": 100,
+    "exitSec": 20,
+    "armDelaySec": 5,
+    "gazeAngleDeg": 20,
+    "maxArmWaitSec": 8,
+    "minInterEventSec": 90,
+    "ratingBDelaySec": 10,
+    "ratingWarnSec": 20,
+    "fadeSec": 0.5
+  },
+  "logging": { "root": "Logs", "gazeHz": 30 }
+}

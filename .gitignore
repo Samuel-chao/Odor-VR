@@ -1,0 +1,51 @@
+# Operating system and local IDE state. Keep shareable .vscode settings.
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.idea/
+*.suo
+*.user
+
+# Local secrets; example configurations remain eligible for version control.
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Local scratch work and generated exports at the repository root.
+/work/
+/outputs/
+
+# Future ESP32 project generated files, assuming ESP32/ is its project root.
+/ESP32/.pio/
+/ESP32/build/
+/ESP32/sdkconfig.old
+/ESP32/compile_commands.json
+
+# Future Unity project generated files, assuming Unity/ is its project root.
+# Reference: https://github.com/github/gitignore/blob/main/Unity.gitignore
+/Unity/.utmp/
+/Unity/[Ll]ibrary/
+/Unity/[Tt]emp/
+/Unity/[Oo]bj/
+/Unity/[Bb]uild/
+/Unity/[Bb]uilds/
+/Unity/[Ll]ogs/
+/Unity/[Uu]ser[Ss]ettings/
+/Unity/[Mm]emoryCaptures/
+/Unity/[Rr]ecordings/
+/Unity/*.log
+/Unity/*.csproj
+/Unity/*.sln
+/Unity/*.slnx
+/Unity/*.pidb
+/Unity/*.booproj
+/Unity/Assets/StreamingAssets/BuildRevision.txt
+/Unity/Assets/StreamingAssets/BuildRevision.txt.meta
+
+# Do not ignore source files, Assets/, Packages/, ProjectSettings/ or .meta files.
+
+# Local Pilot assignment and encrypted condition key.
+/Unity/tools/OperatorConsole/PilotAllocation.csv
+*.dpapi

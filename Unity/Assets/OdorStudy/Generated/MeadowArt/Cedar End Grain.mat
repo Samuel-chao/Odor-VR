@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cedar End Grain
+  m_Shader: {fileID: 4800000, guid: 6bce0a9cce94d2b409e753e7b4027887, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _TOON_NORMALMAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 43c1a36162bb4c148a7fc8315ec502c9, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 9ab75329530076046825151f81cb38c9, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BandSoftness: 0.092
+    - _BumpScale: 0.24
+    - _Cull: 2
+    - _DiffuseWrap: 0.28
+    - _LightThreshold: 0.7
+    - _RimStrength: 0.075
+    - _RimThreshold: 0.69
+    - _ShadeThreshold: 0.37
+    - _SheenStrength: 0.055
+    - _SkyFill: 0.12
+    - _SunColorInfluence: 0.32
+    - _TextureStrength: 0.53
+    - _UseNormalMap: 1
+    - _VertexColorStrength: 0
+    m_Colors:
+    - _BaseColor: {r: 0.5568628, g: 0.38431373, b: 0.27058825, a: 1}
+    - _LightTint: {r: 1, g: 0.9490196, b: 0.85882354, a: 1}
+    - _MiddleTint: {r: 0.7607843, g: 0.8235294, b: 0.8156863, a: 1}
+    - _RimTint: {r: 0.92, g: 0.96, b: 0.83, a: 1}
+    - _ShadeTint: {r: 0.5411765, g: 0.67058825, b: 0.77254903, a: 1}
+  m_BuildTextureStacks: []

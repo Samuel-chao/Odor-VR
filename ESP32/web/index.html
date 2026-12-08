@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf2f0">
+  <meta name="color-scheme" content="light">
+  <title>Odor · 设备控制</title>
+  <style>
+    :root{--ink:#172d27;--muted:#66766f;--green:#235b49;--green-dark:#174232;--line:#dce5df;--surface:#fff;--canvas:#edf2f0;--red:#ad3935;--red-bg:#fbefed;--amber:#805a28;--amber-bg:#fbf5e8;--shadow:0 12px 36px #15342608}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button{font:inherit;touch-action:manipulation;cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #4c9476;outline-offset:4px}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}.shell{max-width:860px;margin:0 auto;padding:28px 24px calc(28px + env(safe-area-inset-bottom))}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{font-size:22px;font-weight:750;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.brand-mark{width:28px;height:28px;background:var(--green);border-radius:9px;display:grid;place-items:center;color:#fff}.brand-mark svg{width:17px;height:17px}.eyebrow{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.connection{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#f9fbfa;border-radius:99px;padding:7px 11px;font-size:12px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:#9ba9a2;flex:none}.connection.online{color:var(--green)}.connection.online .dot{background:#3a8a67;box-shadow:0 0 0 3px #e1eee6}.connection.offline{color:var(--red)}.connection.offline .dot{background:var(--red)}.intro{margin-bottom:22px}.intro h1{font-size:29px;line-height:1.3;letter-spacing:-1px;margin:8px 0}.intro p{margin:0;color:var(--muted);font-size:14px}.notice{display:flex;gap:9px;align-items:flex-start;background:var(--amber-bg);color:var(--amber);border:1px solid #eee2c6;border-radius:12px;padding:11px 13px;margin:0 0 20px;font-size:12px}.notice svg{width:16px;height:16px;flex:none;margin-top:1px}.layout{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.control-card{grid-row:span 2}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.card h2{margin:0;font-size:15px;font-weight:650}.pin-tag{font-size:11px;background:#f2f5f3;color:var(--muted);border:1px solid #e5ebe7;border-radius:6px;padding:3px 7px;white-space:nowrap}.output{display:flex;align-items:center;gap:15px;margin:12px 0 5px}.output-icon{width:58px;height:58px;border-radius:18px;background:#f0f4f2;display:grid;place-items:center;color:#84938b;transition:background .2s,color .2s}.output-icon svg{width:26px;height:26px}.output-icon.on{background:#e0eee7;color:#2b7857}.output-label{font-size:34px;font-weight:700;letter-spacing:-1.3px;line-height:1.1}.output-detail{margin-top:7px;color:var(--muted);font-size:12px}.state-caption{font-size:12px;color:var(--muted);margin:18px 0 24px;padding:10px 0;border-top:1px solid #edf1ee;border-bottom:1px solid #edf1ee;min-height:40px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{min-height:76px;border-radius:13px;border:1px solid transparent;padding:13px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:16px;font-weight:650;transition:background .15s,opacity .15s}.action svg{width:19px;height:19px}.action.primary{background:var(--green);color:white}.action.primary:hover:not(:disabled){background:var(--green-dark)}.action.stop{background:var(--red-bg);border-color:#edcfcb;color:var(--red)}.action.stop:hover:not(:disabled){background:#f7e2df}.action:disabled{opacity:.4}.under-button{color:var(--muted);font-size:11px;text-align:center;margin:11px 0 0}.message{font-size:12px;color:var(--muted);min-height:20px;margin:18px 0 0;overflow-wrap:anywhere}.message.error{color:var(--red)}.test-card .card-head{margin-bottom:15px}.duration{font-size:11px;color:var(--muted)}.sequence{display:flex;align-items:center;gap:6px;margin-bottom:17px}.phase{flex:1;min-width:0;border:1px solid #e4ebe6;background:#f6f8f6;border-radius:9px;text-align:center;padding:9px 2px;color:var(--muted);font-size:11px}.phase strong{display:block;font-size:15px;font-weight:600;margin-bottom:2px;color:var(--ink)}.phase.active{background:#e6f1ea;border-color:#a9ccb7;color:var(--green)}.phase.active strong{color:var(--green)}.arrow{font-size:12px;color:#a1aea6}.test-button{width:100%;height:44px;border:1px solid #cbdad0;border-radius:10px;background:#fff;color:var(--green);font-size:13px;font-weight:600}.test-button:hover:not(:disabled){background:#f2f7f3}.test-button:disabled{opacity:.4}.small-note{font-size:11px;color:var(--muted);margin:10px 0 0}.device-card .card-head{margin-bottom:13px}.device-grid{display:grid;grid-template-columns:80px 1fr;gap:8px 12px;font-size:12px}.device-grid dt{color:var(--muted)}.device-grid dd{margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}.device-grid dd code{font:inherit}.log-card{margin-top:18px;padding-bottom:14px}.log-card .card-head{margin-bottom:10px}.quiet-button{background:none;border:0;padding:3px;color:var(--muted);font-size:11px}.log-list{margin:0;padding:0;list-style:none}.log-row{display:flex;align-items:baseline;justify-content:space-between;gap:15px;border-top:1px solid #edf1ee;padding:10px 0;font-size:12px}.log-row span{overflow-wrap:anywhere}.log-row time{flex:none;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.empty-log{color:var(--muted);font-size:12px;padding:8px 0 5px}.footer{display:flex;justify-content:space-between;gap:15px;font-size:10px;color:#829088;margin:18px 2px 0}.footer span:last-child{text-align:right}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:620px){.shell{max-width:460px;padding:23px 18px calc(24px + env(safe-area-inset-bottom))}.topbar{margin-bottom:26px}.intro{margin-bottom:19px}.intro h1{font-size:28px}.layout{grid-template-columns:1fr;gap:14px}.card{padding:20px;border-radius:18px}.control-card{grid-row:auto}.card-head{margin-bottom:18px}.output{margin-top:7px}.state-caption{margin:18px 0}.action{min-height:73px}.test-card .card-head{margin-bottom:14px}.sequence{margin-bottom:15px}.phase{padding:10px 4px}.device-grid{grid-template-columns:85px 1fr}.log-card{margin-top:14px}.notice{font-size:11px;margin-bottom:16px}.footer{font-size:10px}}
+    .duty-setting{border:1px solid var(--line);border-radius:13px;background:#f8faf8;padding:15px;margin:0 0 18px}.duty-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}.duty-heading output{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.6px;color:var(--green)}.duty-range{display:block;width:100%;height:30px;margin:12px 0 2px;accent-color:var(--green);cursor:pointer;touch-action:pan-y}.duty-range:focus-visible{outline:3px solid #4c9476;outline-offset:3px;border-radius:5px}.range-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.duty-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.duty-preset{min-height:34px;border:1px solid #d8e2db;background:white;border-radius:7px;font-size:12px;color:var(--muted)}.duty-preset[aria-pressed="true"]{background:#e2eee6;border-color:#a5c6b3;color:var(--green);font-weight:650}.duty-help{font-size:11px;color:var(--muted);margin:10px 0 0}.signal-note{font-size:11px;color:var(--muted);margin:13px 0 0}.output .output-label{font-variant-numeric:tabular-nums}.output-label small{font-size:14px;letter-spacing:0}.setting-tag{font-size:10px;font-weight:400;color:var(--muted)}
+    .topbar{flex-wrap:wrap}.header-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;min-width:0}.language-switch{display:flex;align-items:center;border:1px solid #cbdad0;border-radius:9px;padding:3px;background:#f9fbfa;gap:2px}.language-button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:6px;font-size:12px;line-height:1.35;min-height:30px}.language-button[aria-pressed="true"]{background:var(--green);color:#fff;font-weight:650}.card-head{flex-wrap:wrap}.card-head h2{min-width:0}.layout>*,.buttons>*,.footer span{min-width:0}.duration{margin-left:auto}.phase strong{overflow-wrap:anywhere}.footer{flex-wrap:wrap}
+    @media(max-width:620px){.header-tools{width:100%;justify-content:flex-start}.topbar{gap:12px}.footer span:last-child{text-align:left}.device-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16c-3-3 3-4 0-8M12 18c-4-4 4-6 0-10M18 16c-3-3 3-4 0-8"/></svg></span>odor<span class="eyebrow" style="margin-left:3px">CONTROL</span></div>
+    <div class="header-tools"><div id="language-switch" class="language-switch" role="group" aria-label="页面语言"><button type="button" class="language-button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" class="language-button" data-language="en" lang="en" aria-pressed="false">English</button></div><div id="connection" class="connection" role="status"><span class="dot"></span><span id="connection-text">正在连接</span></div></div>
+  </header>
+
+  <section class="intro" aria-labelledby="page-title">
+    <div class="eyebrow" data-i18n="directControl">ESP32 · 直连控制</div>
+    <h1 id="page-title" data-i18n="pageTitle">气味原型控制</h1>
+    <p data-i18n="intro">连接设备 Wi-Fi，在这里查看与操作。</p>
+  </section>
+
+  <aside class="notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 4.8-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0Z" transform="translate(0 -1.8) scale(1 .95)"/><path d="M12 8v5m0 3h.01"/></svg><span><span data-i18n="noticeTest">当前为单泵启停测试。</span> <strong data-i18n="noticeCheck">确认接线与供电后再操作。</strong> <span data-i18n="noticeDuty">不同百分比的调速效果仍待验证。</span></span></aside>
+
+  <div class="layout">
+    <section class="card control-card" aria-labelledby="control-title">
+      <div class="card-head"><h2 id="control-title"><span data-i18n="currentOutput">当前输出</span> <span class="setting-tag" data-i18n="deviceSetting">设备设置</span></h2><span id="pump-gpio" class="pin-tag">GPIO —</span></div>
+      <div class="output">
+        <div id="output-icon" class="output-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v10m-5.7-7a9 9 0 1 0 11.4 0"/></svg></div>
+        <div><div id="output-label" class="output-label">—</div><div id="output-detail" class="output-detail">等待设备状态</div></div>
+      </div>
+      <p id="state-caption" class="state-caption">连接后可查看当前运行状态。</p>
+      <div class="duty-setting">
+        <div class="duty-heading"><label for="duty-range" data-i18n="setDuty">设定占空比</label><output id="selected-duty" for="duty-range">50%</output></div>
+        <input id="duty-range" class="duty-range" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%">
+        <div class="range-scale" aria-hidden="true"><span data-i18n="zeroScale">0% · 关闭</span><span>100%</span></div>
+        <div class="duty-presets" role="group" aria-label="占空比快捷设置" data-i18n-aria-label="dutyPresets">
+          <button class="duty-preset" type="button" data-duty="25" aria-pressed="false">25%</button>
+          <button class="duty-preset" type="button" data-duty="50" aria-pressed="true">50%</button>
+          <button class="duty-preset" type="button" data-duty="75" aria-pressed="false">75%</button>
+          <button class="duty-preset" type="button" data-duty="100" aria-pressed="false">100%</button>
+        </div>
+        <p class="duty-help" data-i18n="dutyHelp">拖动仅改变设定值，按下方按钮后才输出。</p>
+      </div>
+      <div class="buttons">
+        <button id="on-button" class="action primary" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m-6-6a9 9 0 1 0 12 0"/></svg><span id="on-label">输出</span></button>
+        <button id="stop-button" class="action stop" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg><span data-i18n="stopAction">停止</span></button>
+      </div>
+      <p id="output-hint" class="under-button">按设定占空比输出，随后自动回到 0%。</p>
+      <p id="pwm-frequency" class="signal-note">1 kHz · GPIO 信号测试，气泵适用参数待确认。</p>
+      <p id="message" class="message" role="status" aria-live="polite">请先连接 ESP32 提供的 Wi-Fi。</p>
+    </section>
+
+    <section class="card test-card" aria-labelledby="test-title">
+      <div class="card-head"><h2 id="test-title" data-i18n="testTitle">单次时序测试</h2><span id="test-duration" class="duration"></span></div>
+      <div id="test-sequence" class="sequence" role="group" aria-label="关闭，按设定占空比输出，再关闭">
+        <div id="phase-before" class="phase"><strong id="phase-before-time">关</strong><span data-i18n="prepare">准备</span></div><span class="arrow" aria-hidden="true">→</span>
+        <div id="phase-on" class="phase"><strong id="phase-on-time">输出</strong><span id="phase-duty">50%</span></div><span class="arrow" aria-hidden="true">→</span>
+        <div id="phase-after" class="phase"><strong id="phase-after-time">关</strong><span data-i18n="finish">结束</span></div>
+      </div>
+      <button id="test-button" class="test-button" type="button" data-i18n="runTest" disabled>运行一次测试</button>
+      <p id="test-note" class="small-note">以设定占空比运行，随时按“停止”可取消。</p>
+    </section>
+
+    <section class="card device-card" aria-labelledby="device-title">
+      <div class="card-head"><h2 id="device-title" data-i18n="deviceTitle">设备连接</h2><span class="pin-tag" data-i18n="directWifi">Wi-Fi 直连</span></div>
+      <dl class="device-grid">
+        <dt data-i18n="wifiName">Wi-Fi 名称</dt><dd id="ssid">—</dd>
+        <dt data-i18n="deviceAddress">设备地址</dt><dd id="ip">—</dd>
+        <dt data-i18n="firmwareVersion">固件版本</dt><dd id="firmware">—</dd>
+        <dt data-i18n="pwmFrequency">PWM 频率</dt><dd id="device-frequency">—</dd>
+        <dt data-i18n="uptime">运行时间</dt><dd id="uptime">—</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section class="card log-card" aria-labelledby="log-title">
+    <div class="card-head"><h2 id="log-title" data-i18n="logTitle">本页操作记录</h2><button id="clear-log" class="quiet-button" type="button" data-i18n="clearLog">清空</button></div>
+    <ul id="log-list" class="log-list"><li class="empty-log">暂无操作，等待连接设备。</li></ul>
+  </section>
+  <footer class="footer"><span data-i18n="footerPrototype">Odor / 单通道原型</span><span data-i18n="footerStatus">显示软件状态，非实际电压测量</span></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const elements = { connection: $('connection'), connectionText: $('connection-text'),
+    outputLabel: $('output-label'), outputDetail: $('output-detail'), outputIcon: $('output-icon'),
+    caption: $('state-caption'), message: $('message'), on: $('on-button'), stop: $('stop-button'),
+    test: $('test-button'), ssid: $('ssid'), ip: $('ip'), firmware: $('firmware'), uptime: $('uptime'),
+    duty: $('duty-range'), selectedDuty: $('selected-duty'), onLabel: $('on-label'),
+    outputHint: $('output-hint'), frequency: $('device-frequency'), frequencyNote: $('pwm-frequency') };
+  const translations = {
+    zh: {
+      title: 'Odor · 设备控制', languageLabel: '页面语言', directControl: 'ESP32 · 直连控制',
+      pageTitle: '气味原型控制', intro: '连接设备 Wi-Fi，在这里查看与操作。',
+      noticeTest: '当前为单泵启停测试。', noticeCheck: '确认接线与供电后再操作。',
+      noticeDuty: '不同百分比的调速效果仍待验证。', currentOutput: '当前输出', deviceSetting: '设备设置',
+      setDuty: '设定占空比', zeroScale: '0% · 关闭', dutyPresets: '占空比快捷设置',
+      dutyHelp: '拖动仅改变设定值，按下方按钮后才输出。', stopAction: '停止',
+      outputAction: '输出', outputTimed: '输出 {seconds} 秒', turnOff: '关闭输出', zeroHint: '0% 等同停止，按下后关闭输出。',
+      outputHint: '按设定占空比输出，随后自动回到 0%。', outputTimedHint: '按设定占空比输出，{seconds} 秒后自动回到 0%。',
+      testTitle: '单次时序测试', testDuration: '共 {seconds} 秒', sequenceLabel: '关闭，按设定占空比输出，再关闭',
+      sequenceTimedLabel: '关闭 {offSeconds} 秒，按设定占空比输出 {onSeconds} 秒，再关闭 {offSeconds} 秒',
+      offPhase: '关', offTimed: '关 {seconds} 秒', prepare: '准备', finish: '结束', runTest: '运行一次测试',
+      testNote: '以设定占空比运行，随时按“停止”可取消。', testZero: '0% 为关闭状态，不运行时序测试。',
+      deviceTitle: '设备连接', directWifi: 'Wi-Fi 直连', wifiName: 'Wi-Fi 名称',
+      deviceAddress: '设备地址', firmwareVersion: '固件版本', pwmFrequency: 'PWM 频率', uptime: '运行时间',
+      logTitle: '本页操作记录', clearLog: '清空', footerPrototype: 'Odor / 单通道原型',
+      footerStatus: '显示软件状态，非实际电压测量', connecting: '正在连接', connected: '设备已连接',
+      connectionLost: '连接中断', unknown: '未知', waitingState: '等待设备状态',
+      unavailableState: '暂未获得设备最新状态', connectionHint: '连接后可查看当前运行状态。',
+      reconnectHelp: '重新连接设备 Wi-Fi 后，页面会自动恢复。', connectFirst: '请先连接 ESP32 提供的 Wi-Fi。',
+      unknownOutput: '无法确认当前输出，请检查设备 Wi-Fi 连接。', noLogs: '暂无操作记录。',
+      mode_IDLE: '空闲 · 等待指令', mode_MANUAL: '正在输出 · 将自动关闭',
+      mode_TEST_BEFORE: '测试中 · 准备阶段', mode_TEST_ON: '测试中 · 输出阶段', mode_TEST_AFTER: '测试中 · 结束阶段',
+      phaseRemaining: ' · 本阶段剩余 {seconds} 秒', outputLow: 'LOW · 输出已关闭',
+      outputHigh: 'HIGH · 持续高电平', outputPwm: 'PWM · 当前输出占空比',
+      frequencyNote: '{frequency} kHz · GPIO 信号测试，气泵适用参数待确认。',
+      frequencyUnknown: 'GPIO 信号测试，气泵适用参数待确认。', uptimeValue: '{minutes} 分 {seconds} 秒',
+      ready: '准备就绪，可发送控制指令。', connectionRestored: '连接恢复，已读取设备状态',
+      verifyRestored: '连接已恢复，请核对当前输出状态。', logConnectionLost: '连接中断，当前输出状态未知',
+      logTestDone: '时序测试已结束，输出关闭', logAutoOff: '设备已自动关闭输出', outputClosed: '当前输出已关闭。',
+      pwmFault: '设备报告 PWM 未就绪，无法开始输出；仍可按“停止”。', invalidState: '设备状态格式不完整',
+      statusFailure: '状态查询失败', sessionUpdated: '设备连接已更新，请等候重新连接后再操作。',
+      stateChanged: '设备状态已更新，本次操作未执行，请核对后重新操作。', logStale: '{action}未执行：设备状态已更新',
+      busy: '设备正在执行动作，请先停止或等待结束。', logBusy: '{action}未执行：设备忙碌',
+      noCommandAck: '设备未确认指令，请检查当前状态。', noStopAck: '设备未报告已关闭。',
+      sending: '正在发送：{action}…', stopConfirmed: '设备已确认停止，当前输出为 0%。',
+      testStarted: '{duty}% 时序测试已开始，可随时按“停止”取消。',
+      pwmAccepted: '设备已接受 {duty}% 占空比，输出将自动回到 0%。',
+      pwmTimedAccepted: '设备已接受 {duty}% 占空比，最多输出 {seconds} 秒后回到 0%。',
+      logStopConfirmed: '设备确认停止，输出 0%', logTestStarted: '开始 {duty}% 时序测试',
+      logPwmAccepted: '设备接受 {duty}% PWM 输出',
+      stopUnconfirmed: '未收到停止确认，输出状态未知。请检查设备连接。',
+      commandUnconfirmed: '未收到执行确认，指令可能已送达；不会自动重发，请先核对设备状态。',
+      logUnconfirmed: '{action}未获确认，状态待核对', testAction: '{duty}% 时序测试', pwmAction: '{duty}% PWM 输出'
+    },
+    en: {
+      title: 'Odor · Device control', languageLabel: 'Page language', directControl: 'ESP32 · Direct control',
+      pageTitle: 'Odor prototype control', intro: 'Connect to the device Wi-Fi to view and control the output.',
+      noticeTest: 'Single-pump start/stop test.', noticeCheck: 'Check wiring and power before use.',
+      noticeDuty: 'Pump speed at different duty cycles has not yet been verified.', currentOutput: 'Current output', deviceSetting: 'Device setting',
+      setDuty: 'Set duty cycle', zeroScale: '0% · Off', dutyPresets: 'Duty cycle presets',
+      dutyHelp: 'Moving the slider only changes the setting. Press the output button to apply it.', stopAction: 'Stop',
+      outputAction: 'Output', outputTimed: 'Output {seconds} s', turnOff: 'Turn output off', zeroHint: '0% means stop. Press to turn the output off.',
+      outputHint: 'Apply the selected duty cycle, then return to 0% automatically.',
+      outputTimedHint: 'Apply the selected duty cycle, then return to 0% after {seconds} s.',
+      testTitle: 'Single test sequence', testDuration: '{seconds} s total', sequenceLabel: 'Off, output at the selected duty cycle, then off',
+      sequenceTimedLabel: 'Off ({offSeconds} s), output at the selected duty cycle ({onSeconds} s), then off ({offSeconds} s)',
+      offPhase: 'Off', offTimed: 'Off {seconds} s', prepare: 'Prepare', finish: 'Finish', runTest: 'Run one test',
+      testNote: 'Runs at the selected duty cycle. Press Stop at any time to cancel.', testZero: '0% is off. The test sequence is disabled.',
+      deviceTitle: 'Device connection', directWifi: 'Direct Wi-Fi', wifiName: 'Wi-Fi name',
+      deviceAddress: 'Device address', firmwareVersion: 'Firmware', pwmFrequency: 'PWM frequency', uptime: 'Uptime',
+      logTitle: 'Page activity', clearLog: 'Clear', footerPrototype: 'Odor / Single-channel prototype',
+      footerStatus: 'Software status only; voltage is not measured.', connecting: 'Connecting', connected: 'Device connected',
+      connectionLost: 'Disconnected', unknown: 'Unknown', waitingState: 'Waiting for device status',
+      unavailableState: 'Latest device status is unavailable', connectionHint: 'The current state will appear once connected.',
+      reconnectHelp: 'This page will recover automatically after you reconnect to the device Wi-Fi.', connectFirst: 'Connect to the ESP32 Wi-Fi first.',
+      unknownOutput: 'Output state is unknown. Check the device Wi-Fi connection.', noLogs: 'No activity yet.',
+      mode_IDLE: 'Idle · Waiting for a command', mode_MANUAL: 'Output active · Automatic stop enabled',
+      mode_TEST_BEFORE: 'Test · Preparing', mode_TEST_ON: 'Test · Output active', mode_TEST_AFTER: 'Test · Finishing',
+      phaseRemaining: ' · {seconds} s remaining in this phase', outputLow: 'LOW · Output is off',
+      outputHigh: 'HIGH · Constant high level', outputPwm: 'PWM · Current output duty cycle',
+      frequencyNote: '{frequency} kHz · GPIO signal test; pump suitability not yet verified.',
+      frequencyUnknown: 'GPIO signal test; pump suitability not yet verified.', uptimeValue: '{minutes} min {seconds} s',
+      ready: 'Ready to send a control command.', connectionRestored: 'Connection restored; device status received',
+      verifyRestored: 'Connection restored. Check the current output state.', logConnectionLost: 'Connection lost; output state is unknown',
+      logTestDone: 'Test sequence finished; output off', logAutoOff: 'Device automatically turned the output off', outputClosed: 'The output is off.',
+      pwmFault: 'The device reports PWM is not ready. Output cannot start; Stop is still available.', invalidState: 'Incomplete device status',
+      statusFailure: 'Status request failed', sessionUpdated: 'The device session changed. Wait for reconnection before trying again.',
+      stateChanged: 'Device state changed. This request was not executed. Check the state before trying again.', logStale: '{action} not executed: device state changed',
+      busy: 'The device is busy. Stop the current action or wait for it to finish.', logBusy: '{action} not executed: device busy',
+      noCommandAck: 'The device did not confirm the command. Check its current state.', noStopAck: 'The device did not report that the output is off.',
+      sending: 'Sending: {action}…', stopConfirmed: 'Stop confirmed. Current output is 0%.',
+      testStarted: '{duty}% test sequence started. Press Stop at any time to cancel.',
+      pwmAccepted: 'The device accepted {duty}% duty cycle. Output will return to 0% automatically.',
+      pwmTimedAccepted: 'The device accepted {duty}% duty cycle. Output will return to 0% within {seconds} s.',
+      logStopConfirmed: 'Stop confirmed; output 0%', logTestStarted: 'Started {duty}% test sequence',
+      logPwmAccepted: 'Device accepted {duty}% PWM output',
+      stopUnconfirmed: 'No stop confirmation received. Output state is unknown; check the device connection.',
+      commandUnconfirmed: 'No confirmation received. The command may have reached the device. It will not be resent automatically; check the current state first.',
+      logUnconfirmed: '{action} not confirmed; check the device state', testAction: '{duty}% test sequence', pwmAction: '{duty}% PWM output'
+    }
+  };
+  const modes = { IDLE: 'mode_IDLE', MANUAL: 'mode_MANUAL', TEST_BEFORE: 'mode_TEST_BEFORE',
+    TEST_ON: 'mode_TEST_ON', TEST_AFTER: 'mode_TEST_AFTER' };
+  const languageStorageKey = 'odor-ui-language';
+  let language = 'zh';
+  try {
+    const stored = localStorage.getItem(languageStorageKey);
+    if (stored === 'zh' || stored === 'en') language = stored;
+  } catch (_) { /* Language selection remains usable without browser storage. */ }
+  const locale = () => language === 'en' ? 'en-NZ' : 'zh-CN';
+  const t = (key, params = {}) => (translations[language][key] || translations.zh[key] || key)
+    .replace(/\{(\w+)\}/g, (_, name) => name === 'action' ?
+      t(params.action, { duty: params.duty }) : String(params[name] ?? ''));
+  const durationSeconds = ms => Number.isSafeInteger(ms) && ms > 0 ? ms / 1000 : 0;
+
+  let connected = false, lastState = null, token = '', polling = false;
+  let commandEpoch = 0, activeCommand = null, lastAppliedStart = 0;
+  let logs = [], wasConnected = false, failureLogged = false;
+  let selectedDuty = 50;
+  let connectionState = 'connecting';
+  let currentMessage = { key: 'connectFirst', params: {}, error: false };
+
+  function renderMessage() {
+    elements.message.textContent = t(currentMessage.key, currentMessage.params);
+    elements.message.classList.toggle('error', currentMessage.error);
+  }
+
+  function setMessage(key, params = {}, error = false) {
+    currentMessage = { key, params, error };
+    renderMessage();
+  }
+
+  function addLog(key, params = {}) {
+    logs.unshift({ key, params, time: Date.now() });
+    logs = logs.slice(0, 6);
+    renderLog();
+  }
+
+  function renderLog() {
+    const list = $('log-list');
+    list.replaceChildren();
+    if (!logs.length) {
+      const empty = document.createElement('li');
+      empty.className = 'empty-log';
+      empty.textContent = t('noLogs');
+      list.append(empty);
+      return;
+    }
+    logs.forEach(entry => {
+      const item = document.createElement('li');
+      item.className = 'log-row';
+      const text = document.createElement('span');
+      text.textContent = t(entry.key, entry.params);
+      const time = document.createElement('time');
+      time.textContent = new Date(entry.time).toLocaleTimeString(locale(), { hour12: false });
+      item.append(text, time);
+      list.append(item);
+    });
+  }
+
+  // Render the last received state without applying it again or issuing commands.
+  function renderState() {
+    elements.connection.className = connected ? 'connection online' :
+      connectionState === 'offline' ? 'connection offline' : 'connection';
+    elements.connectionText.textContent = t(connected ? 'connected' :
+      connectionState === 'offline' ? 'connectionLost' : 'connecting');
+    const data = lastState;
+    $('pump-gpio').textContent = 'GPIO ' + (connected && data && Number.isInteger(data.gpio) ? data.gpio : '—');
+    if (connected && data) {
+      elements.outputLabel.textContent = data.duty_percent + '%';
+      elements.outputDetail.textContent = t(data.duty_percent === 0 ? 'outputLow' :
+        data.duty_percent === 100 ? 'outputHigh' : 'outputPwm');
+      elements.outputIcon.classList.toggle('on', data.pump === 'ON');
+      let caption = t(modes[data.mode]);
+      if (data.mode !== 'IDLE' && Number.isFinite(data.phase_remaining_ms)) {
+        caption += t('phaseRemaining', { seconds: (Math.max(0, data.phase_remaining_ms) / 1000).toFixed(1) });
+      }
+      elements.caption.textContent = caption;
+    } else {
+      elements.outputLabel.textContent = connectionState === 'offline' ? t('unknown') : '—';
+      elements.outputDetail.textContent = t(connectionState === 'offline' ? 'unavailableState' : 'waitingState');
+      elements.outputIcon.classList.remove('on');
+      elements.caption.textContent = t(connectionState === 'offline' ? 'reconnectHelp' : 'connectionHint');
+    }
+    if (data) {
+      elements.ssid.textContent = data.wifi && data.wifi.ssid || '—';
+      elements.ip.textContent = data.wifi && data.wifi.ip || location.hostname;
+      elements.firmware.textContent = data.firmware || '—';
+      const seconds = Math.floor((Number(data.uptime_ms) || 0) / 1000);
+      elements.uptime.textContent = t('uptimeValue', { minutes: Math.floor(seconds / 60), seconds: seconds % 60 });
+    }
+    const frequency = data ? Number(data.pwm_frequency_hz) : NaN;
+    elements.frequency.textContent = Number.isFinite(frequency) && frequency > 0 ? frequency.toLocaleString(locale()) + ' Hz' : '—';
+    elements.frequencyNote.textContent = Number.isFinite(frequency) && frequency > 0 ?
+      t('frequencyNote', { frequency: (frequency / 1000).toLocaleString(locale()) }) : t('frequencyUnknown');
+    const activePhases = { TEST_BEFORE: 'phase-before', TEST_ON: 'phase-on', TEST_AFTER: 'phase-after' };
+    ['phase-before', 'phase-on', 'phase-after'].forEach(id =>
+      $(id).classList.toggle('active', Boolean(connected && data && activePhases[data.mode] === id)));
+    const onSeconds = durationSeconds(connected && data && data.max_on_ms);
+    const offSeconds = durationSeconds(connected && data && data.test_off_ms);
+    const offLabel = t(offSeconds ? 'offTimed' : 'offPhase', { seconds: offSeconds });
+    $('phase-before-time').textContent = offLabel;
+    $('phase-on-time').textContent = t(onSeconds ? 'outputTimed' : 'outputAction', { seconds: onSeconds });
+    $('phase-after-time').textContent = offLabel;
+    $('test-duration').textContent = onSeconds && offSeconds ?
+      t('testDuration', { seconds: (data.max_on_ms + 2 * data.test_off_ms) / 1000 }) : '';
+    $('test-sequence').setAttribute('aria-label', t(onSeconds && offSeconds ? 'sequenceTimedLabel' : 'sequenceLabel',
+      { onSeconds, offSeconds }));
+  }
+
+  function setLanguage(next, persist = true) {
+    if (!Object.hasOwn(translations, next)) return;
+    language = next;
+    document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(element =>
+      element.textContent = t(element.dataset.i18n));
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(element =>
+      element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel)));
+    $('language-switch').setAttribute('aria-label', t('languageLabel'));
+    document.querySelectorAll('[data-language]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+    if (persist) {
+      try { localStorage.setItem(languageStorageKey, language); } catch (_) { /* No storage is required to switch. */ }
+    }
+    renderState();
+    updateButtons();
+    renderMessage();
+    renderLog();
+  }
+
+  function updateButtons() {
+    const idle = lastState && lastState.mode === 'IDLE';
+    const ready = connected && lastState && lastState.pwm_ready === true;
+    elements.on.disabled = !ready || !idle || Boolean(activeCommand);
+    elements.test.disabled = !ready || !idle || selectedDuty === 0 || Boolean(activeCommand);
+    // A pending PWM/TEST or PWM fault must never prevent an online STOP.
+    elements.stop.disabled = !connected || Boolean(activeCommand && activeCommand.stopping);
+    const seconds = durationSeconds(connected && lastState && lastState.max_on_ms);
+    const outputLabel = seconds ? 'outputTimed' : 'outputAction';
+    const outputHint = seconds ? 'outputTimedHint' : 'outputHint';
+    elements.onLabel.textContent = t(selectedDuty === 0 ? 'turnOff' : outputLabel, { seconds });
+    elements.outputHint.textContent = t(selectedDuty === 0 ? 'zeroHint' : outputHint, { seconds });
+    const testing = lastState && lastState.mode.startsWith('TEST_');
+    $('phase-duty').textContent = (testing ? lastState.target_duty_percent : selectedDuty) + '%';
+    $('test-note').textContent = t(selectedDuty === 0 ? 'testZero' : 'testNote');
+  }
+
+  function selectDuty(value) {
+    const duty = Number(value);
+    if (!Number.isInteger(duty) || duty < 0 || duty > 100) return;
+    selectedDuty = duty;
+    elements.duty.value = String(duty);
+    elements.duty.setAttribute('aria-valuetext', duty + '%');
+    elements.selectedDuty.textContent = duty + '%';
+    document.querySelectorAll('[data-duty]').forEach(button =>
+      button.setAttribute('aria-pressed', String(Number(button.dataset.duty) === duty)));
+    updateButtons();
+  }
+
+  function setDisconnected(key = 'unknownOutput') {
+    connected = false;
+    connectionState = 'offline';
+    renderState();
+    setMessage(key, {}, true);
+    updateButtons();
+    if (wasConnected && !failureLogged) {
+      addLog('logConnectionLost');
+      failureLogged = true;
+    }
+  }
+
+  function applyState(data, started) {
+    if (started < lastAppliedStart) return;
+    if (!data || data.ok !== true || typeof data.token !== 'string' ||
+        !Number.isInteger(data.revision) || data.revision < 0 || data.revision > 0xffffffff ||
+        !Number.isInteger(data.duty_percent) || data.duty_percent < 0 || data.duty_percent > 100 ||
+        !Number.isInteger(data.target_duty_percent) || data.target_duty_percent < 0 || data.target_duty_percent > 100 ||
+        typeof data.pwm_ready !== 'boolean' ||
+        !['OFF', 'ON'].includes(data.pump) || !['LOW', 'PWM', 'HIGH'].includes(data.level) ||
+        (data.pump === 'ON') !== (data.duty_percent > 0) ||
+        data.level !== (data.duty_percent === 0 ? 'LOW' : data.duty_percent === 100 ? 'HIGH' : 'PWM') ||
+        !Object.hasOwn(modes, data.mode)) {
+      throw new Error(t('invalidState'));
+    }
+    lastAppliedStart = started;
+    const previous = lastState;
+    lastState = data;
+    token = data.token;
+    connected = true;
+    connectionState = 'online';
+    renderState();
+    if (!wasConnected) {
+      addLog('connected');
+      setMessage('ready');
+    } else if (failureLogged) {
+      addLog('connectionRestored');
+      setMessage('verifyRestored');
+    } else if (previous && previous.mode !== 'IDLE' && data.mode === 'IDLE' && !activeCommand) {
+      addLog(previous.mode.startsWith('TEST_') ? 'logTestDone' : 'logAutoOff');
+      setMessage('outputClosed');
+    }
+    if (!data.pwm_ready) {
+      setMessage('pwmFault', {}, true);
+    }
+    wasConnected = true;
+    failureLogged = false;
+    updateButtons();
+  }
+
+  async function request(path, options = {}) {
+    const controller = options.controller || new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    try {
+      const response = await fetch(path, { cache: 'no-store', ...options, signal: controller.signal });
+      const data = await response.json();
+      return { response, data };
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function poll() {
+    if (polling || activeCommand) return;
+    polling = true;
+    const started = performance.now();
+    const epoch = commandEpoch;
+    try {
+      const { response, data } = await request('/api/status');
+      if (epoch !== commandEpoch) return;
+      if (!response.ok) throw new Error(t('statusFailure'));
+      applyState(data, started);
+    } catch (error) {
+      if (epoch === commandEpoch) setDisconnected();
+    } finally {
+      polling = false;
+    }
+  }
+
+  async function sendCommand(command) {
+    if (!connected || !token) return;
+    const requestedDuty = selectedDuty;
+    const stopping = command === 'PUMP_OFF' || (command === 'PWM' && requestedDuty === 0);
+    if (!stopping && (!lastState.pwm_ready || (command === 'TEST' && requestedDuty === 0))) return;
+    if (activeCommand && !stopping) return;
+    if (stopping && activeCommand) activeCommand.controller.abort();
+    const action = stopping ? 'stopAction' : command === 'TEST' ? 'testAction' : 'pwmAction';
+    const actionParams = { action, duty: requestedDuty };
+    const epoch = ++commandEpoch;
+    const controller = new AbortController();
+    activeCommand = { command, controller, stopping };
+    const started = performance.now();
+    updateButtons();
+    setMessage('sending', actionParams);
+    const payload = { command, revision: lastState.revision };
+    if (command === 'PWM' || command === 'TEST') payload.duty_percent = requestedDuty;
+    try {
+      const { response, data } = await request('/api/command', {
+        method: 'POST', controller,
+        headers: { 'Content-Type': 'application/json', 'X-Control-Token': token },
+        body: JSON.stringify(payload)
+      });
+      if (epoch !== commandEpoch) return;
+      if (response.status === 403) {
+        throw new Error(t('sessionUpdated'));
+      }
+      if (data.result === 'STALE') {
+        applyState({ ...data, ok: true }, started);
+        setMessage('stateChanged');
+        addLog('logStale', actionParams);
+        return;
+      }
+      if (data.result === 'BUSY') {
+        if (data.token && data.mode) applyState({ ...data, ok: true }, started);
+        setMessage('busy');
+        addLog('logBusy', actionParams);
+        return;
+      }
+      if (!response.ok || data.ok !== true) throw new Error(t('noCommandAck'));
+      if (stopping && (data.pump !== 'OFF' || data.duty_percent !== 0 || data.level !== 'LOW' || data.mode !== 'IDLE')) {
+        throw new Error(t('noStopAck'));
+      }
+      applyState(data, started);
+      const seconds = durationSeconds(data.max_on_ms);
+      const pwmMessage = seconds ? 'pwmTimedAccepted' : 'pwmAccepted';
+      setMessage(stopping ? 'stopConfirmed' : command === 'TEST' ? 'testStarted' : pwmMessage,
+        { duty: requestedDuty, seconds });
+      addLog(stopping ? 'logStopConfirmed' : command === 'TEST' ? 'logTestStarted' : 'logPwmAccepted', { duty: requestedDuty });
+    } catch (error) {
+      if (epoch !== commandEpoch) return;
+      const message = stopping ? 'stopUnconfirmed' : 'commandUnconfirmed';
+      setDisconnected(message);
+      addLog('logUnconfirmed', actionParams);
+    } finally {
+      if (epoch === commandEpoch) {
+        activeCommand = null;
+        updateButtons();
+        poll();
+      }
+    }
+  }
+
+  elements.on.addEventListener('click', () => sendCommand('PWM'));
+  elements.duty.addEventListener('input', event => selectDuty(event.target.value));
+  document.querySelectorAll('[data-duty]').forEach(button =>
+    button.addEventListener('click', () => selectDuty(button.dataset.duty)));
+  elements.stop.addEventListener('click', () => sendCommand('PUMP_OFF'));
+  elements.test.addEventListener('click', () => sendCommand('TEST'));
+  $('clear-log').addEventListener('click', () => { logs = []; renderLog(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  document.querySelectorAll('[data-language]').forEach(button =>
+    button.addEventListener('click', () => setLanguage(button.dataset.language)));
+  setLanguage(language, false);
+  selectDuty(selectedDuty);
+  setInterval(() => { if (!document.hidden) poll(); }, 500);
+  poll();
+})();
+</script>
+</body>
+</html>
